@@ -26,7 +26,13 @@ public class MoMoWallet {
         if (amount <= 0) {
             return false;
         }
-        // your two lines go here
+                balance += amount;
+        transactionCount++;
+        return true;
+    }
+        public boolean withdraw(double amount, String pin) {
+        // 4 checks: each returns false
+        // then update 3 fields
         return true;
     }
 }
