@@ -22,17 +22,32 @@ public class MoMoWallet {
         this.phoneNumber = phoneNumber;
         this.pin = pin;
     }
+
     public boolean deposit(double amount) {
         if (amount <= 0) {
             return false;
         }
-                balance += amount;
+        balance += amount;
         transactionCount++;
         return true;
     }
-        public boolean withdraw(double amount, String pin) {
-        // 4 checks: each returns false
-        // then update 3 fields
+
+    public boolean withdraw(double amount, String pin) {
+        if (!this.pin.equals(pin)) {
+            return false;
+        }
+        if (amount <= 0) {
+            return false;
+        }
+        if (amount > balance) {
+            return false;
+        }
+        if (withdrawnToday + amount > DAILY_LIMIT) {
+            return false;
+        }
+        balance -= amount;
+        withdrawnToday += amount;
+        transactionCount++;
         return true;
     }
 }
