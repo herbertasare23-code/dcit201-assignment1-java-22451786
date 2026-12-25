@@ -22,5 +22,11 @@ public class MoMoWallet {
         this.phoneNumber = phoneNumber;
         this.pin = pin;
     }
-
+    public boolean deposit(double amount) {
+        if (amount <= 0) {
+            return false;
+        }
+        // your two lines go here
+        return true;
+    }
 }
