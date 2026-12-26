@@ -32,3 +32,40 @@ There is no setBalance() because the balance should only change through deposit,
 There is no getPin() because the PIN is secret. Anyone who could read it could use it to withdraw or transfer money.
 
 If balance were public, any code could write ama.balance = 1000000; or make it negative, without a deposit, PIN check or transaction count.
+## Question 2
+
+Compiler error:
+```
+Taxi.java:28: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() {
+                  ^
+  overridden method is final
+1 error
+PS C:\Users\HP\Documents\GitHub\dcit201-assignment1-java--22451786-\q2-inheritance> 
+```
+The error happens because getRegistrationNumber() is declared final in Vehicle, so subclasses like Taxi cannot override it.
+
+Class hierarchy:
+```
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+```
+
+Run: cd q2-inheritance, then javac *.java, then java VehicleTest
+
+Output:
+```
+Reg: GE-1111-21 | Capacity: 5
+Fare for 20 km: GHS 38.00
+Reg: GR-1234-24 | Capacity: 15 | Route: Madina - Circle
+Fare for 20 km: GHS 21.00
+Reg: GW-5678-23 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 48.00
+Reg: AS-2468-22 | Capacity: 45 | Company: STC
+Fare for 20 km: GHS 50.00
+Reg: GT-1357-25 | Capacity: 30 | Company: VIP | Wi-Fi: Yes
+Fare for 20 km: GHS 90.00
+```
