@@ -69,3 +69,27 @@ Fare for 20 km: GHS 50.00
 Reg: GT-1357-25 | Capacity: 30 | Company: VIP | Wi-Fi: Yes
 Fare for 20 km: GHS 90.00
 ```
+## Question 3
+
+Run: cd q3-polymorphism, then javac *.java, then java PayrollTest
+
+Output:
+```
+S001 | Ama Mensah | Salaried | GHS 3000.00
+H002 | Kofi Boateng | Hourly | GHS 3500.00
+C003 | Esi Owusu | Commission | GHS 2000.00
+I004 | Yaw Darko | Intern | GHS 1200.00
+Total payroll: 9700.0
+10% bonus: 350.0
+15% bonus: 525.0
+Ama Mensah is on a fixed amount
+Kofi Boateng worked 170.0 hours
+Esi Owusu sold GHS 10000.0
+Yaw Darko is on a fixed amount
+```
+
+Compile-time polymorphism: the two calculateBonus methods in Payroll are overloaded. Java picks one when compiling, based on the arguments.
+
+Run-time polymorphism: the subclasses override calculatePay() and getRole(). Java picks the version while the program runs.
+
+Each employee prints the correct role although the array is Employee[] because Java uses the actual object's method, not the array's type.
