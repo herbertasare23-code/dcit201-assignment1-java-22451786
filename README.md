@@ -99,22 +99,6 @@ Run: cd q4-abstraction, then javac *.java, then java NotificationTest
 
 Output:
 ```
-(paste output here)
-```
-
-Compiler error:
-```
-## Question 4
-
-Run: cd q4-abstraction, then javac *.java, then java NotificationTest
-
-Output:
-```
-(paste output here)
-```
-
-Compiler error:
-```
 SMS to 0241234567: Lectures start Monday (GHS 0.05)
 Email to ama@ug.edu.gh: Your results are ready for vie... (GHS 0.00)
 Push to tok_abc123456: New notice posted (GHS 0.00)
@@ -126,9 +110,12 @@ Email to ama@ug.edu.gh scheduled for 2027-01-10 09:00
 SMS to 0209876543 scheduled for 2027-01-10 09:00
 ```
 
-The error happens because Notification is abstract. Its methods getChannel, isValidRecipient and getCost have no body, so Java will not create a Notification object directly.
-
-Notification is an abstract class because all notifications share fields and the send() code. Schedulable is an interface because it is only an ability that some notifications have (SMS and email, not push).
+Compiler error:
+```
+NotificationTest.java:7: error: Notification is abstract; cannot be instantiated
+        new Notification("a", "b");
+        ^
+1 error
 ```
 
 The error happens because Notification is abstract. Its methods getChannel, isValidRecipient and getCost have no body, so Java will not create a Notification object directly.
