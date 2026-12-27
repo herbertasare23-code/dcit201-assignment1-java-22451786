@@ -93,3 +93,44 @@ Compile-time polymorphism: the two calculateBonus methods in Payroll are overloa
 Run-time polymorphism: the subclasses override calculatePay() and getRole(). Java picks the version while the program runs.
 
 Each employee prints the correct role although the array is Employee[] because Java uses the actual object's method, not the array's type.
+## Question 4
+
+Run: cd q4-abstraction, then javac *.java, then java NotificationTest
+
+Output:
+```
+(paste output here)
+```
+
+Compiler error:
+```
+## Question 4
+
+Run: cd q4-abstraction, then javac *.java, then java NotificationTest
+
+Output:
+```
+(paste output here)
+```
+
+Compiler error:
+```
+SMS to 0241234567: Lectures start Monday (GHS 0.05)
+Email to ama@ug.edu.gh: Your results are ready for vie... (GHS 0.00)
+Push to tok_abc123456: New notice posted (GHS 0.00)
+Failed: invalid recipient 12345
+SMS to 0209876543: Reminder: Reminder: Reminder: ... (GHS 0.10)
+Total cost: GHS 0.15
+SMS to 0241234567 scheduled for 2027-01-10 09:00
+Email to ama@ug.edu.gh scheduled for 2027-01-10 09:00
+SMS to 0209876543 scheduled for 2027-01-10 09:00
+```
+
+The error happens because Notification is abstract. Its methods getChannel, isValidRecipient and getCost have no body, so Java will not create a Notification object directly.
+
+Notification is an abstract class because all notifications share fields and the send() code. Schedulable is an interface because it is only an ability that some notifications have (SMS and email, not push).
+```
+
+The error happens because Notification is abstract. Its methods getChannel, isValidRecipient and getCost have no body, so Java will not create a Notification object directly.
+
+Notification is an abstract class because all notifications share fields and the send() code. Schedulable is an interface because it is only an ability that some notifications have (SMS and email, not push).
